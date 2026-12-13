@@ -36,31 +36,31 @@ const SAMPLE_SPECIMENS = [
     id: 'ocimum-tenuiflorum',
     label: 'Holy Basil (Tulsi)',
     scientificName: 'Ocimum tenuiflorum',
-    url: '/src/assets/images/specimen_tulsi_1797157321423.jpg',
+    url: './src/assets/images/specimen_tulsi_1797157321423.jpg',
   },
   {
     id: 'curcuma-longa',
     label: 'Turmeric Rhizome',
     scientificName: 'Curcuma longa',
-    url: '/src/assets/images/specimen_turmeric_1797157322101.jpg',
+    url: './src/assets/images/specimen_turmeric_1797157322101.jpg',
   },
   {
     id: 'withania-somnifera',
     label: 'Ashwagandha',
     scientificName: 'Withania somnifera',
-    url: '/src/assets/images/specimen_ashwagandha_1797157321843.jpg',
+    url: './src/assets/images/specimen_ashwagandha_1797157321843.jpg',
   },
   {
     id: 'azadirachta-indica',
     label: 'Neem Leaflets',
     scientificName: 'Azadirachta indica',
-    url: '/src/assets/images/specimen_neem_1797157322310.jpg',
+    url: './src/assets/images/specimen_neem_1797157322310.jpg',
   },
   {
     id: 'aloe-vera',
     label: 'Aloe Vera Cut',
     scientificName: 'Aloe vera',
-    url: '/src/assets/images/specimen_aloe_1797157322896.jpg',
+    url: './src/assets/images/specimen_aloe_1797157322896.jpg',
   },
 ];
 
@@ -388,8 +388,17 @@ export function IdentifyStudio({
         }),
       });
 
-      const data = await res.json();
-      if (!res.ok) {
+      const rawText = await res.text();
+      let data: { result?: IdentificationResult; error?: string } = {};
+      try {
+        data = rawText ? (JSON.parse(rawText) as typeof data) : {};
+      } catch {
+        throw new Error(
+          'Live AI identification requires the Node.js backend server with GEMINI_API_KEY configured. On static hosts like GitHub Pages, browse the 20 monographs in the Knowledge Base.',
+        );
+      }
+
+      if (!res.ok || !data.result) {
         throw new Error(data.error || 'Identification request failed.');
       }
 
@@ -459,7 +468,7 @@ export function IdentifyStudio({
           {!heroImgFailed ? (
             <div className="h-full min-h-[260px] border border-[#DCE2DA] bg-[#EDF0EB] overflow-hidden relative">
               <img
-                src="/src/assets/images/hero_botanical_herbarium_1797157321329.jpg"
+                src="./src/assets/images/hero_botanical_herbarium_1797157321329.jpg"
                 alt="Botanical herbarium study bench with pressed Holy Basil and sliced Turmeric rhizome"
                 referrerPolicy="no-referrer"
                 onError={() => setHeroImgFailed(true)}

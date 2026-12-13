@@ -154,8 +154,22 @@ export function AssistantView({
         }),
       });
 
-      const data = await res.json();
-      if (!res.ok) {
+      const rawText = await res.text();
+      let data: {
+        reply?: string;
+        sources?: RetrievedChunk[];
+        retrievalMethod?: 'gemini-embedding-2' | 'lexical-fallback';
+        error?: string;
+      } = {};
+      try {
+        data = rawText ? (JSON.parse(rawText) as typeof data) : {};
+      } catch {
+        throw new Error(
+          'The AI Assistant requires the Node.js backend server with GEMINI_API_KEY configured. On static hosts like GitHub Pages, use the Knowledge Base and Dashboard.',
+        );
+      }
+
+      if (!res.ok || !data.reply) {
         throw new Error(data.error || 'Assistant request failed.');
       }
 
