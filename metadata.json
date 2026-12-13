@@ -1,0 +1,8 @@
+{
+  "name": "Medicinal Plant AI",
+  "description": "AI-powered medicinal plant identification, curated ethnopharmacology knowledge base, and research-grounded botanical assistant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
